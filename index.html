@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0f19" />
+    <meta name="description" content="Facrix - Tienda de ropa urbana premium. Polos y poleras minimalistas con actitud." />
+    <title>FACRIX | Streetwear Premium</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="brand-logo" id="logo-btn">FACRIX</a>
+        
+        <nav class="nav-links">
+          <button class="nav-icon-btn" id="admin-toggle-btn" title="Panel de Administración">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span class="btn-text">Admin</span>
+          </button>
+          
+          <button class="nav-icon-btn" id="cart-toggle-btn" title="Ver Carrito">
+            <div class="cart-icon-wrapper">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+              <span class="cart-count-badge" id="cart-badge-count">0</span>
+            </div>
+            <span class="cart-total-preview" id="cart-nav-total">S/ 0.00</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="main-layout" id="main-content">
+      
+      <section class="hero-section">
+        <div class="hero-bg-glow"></div>
+        <div class="hero-content">
+          <span class="hero-tag">EDICIÓN LIMITADA 2026</span>
+          <h1 class="hero-title">STREETWEAR <br><span class="text-neon">REDEFINIDO</span></h1>
+          <p class="hero-desc">Polos y poleras oversize confeccionados con el mejor algodón peruano de alto gramaje. Diseño minimalista y corte perfecto.</p>
+          <a href="#productos-section" class="btn-primary-neon">Explorar Catálogo</a>
+        </div>
+      </section>
+
+      <section id="productos-section" class="products-section">
+        <div class="section-header">
+          <h2 class="section-title">NUESTROS MODELOS</h2>
+          <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="polo">Polos</button>
+            <button class="filter-btn" data-filter="polera">Poleras</button>
+          </div>
+        </div>
+        
+        <div class="products-grid" id="products-grid-container">
+        </div>
+      </section>
+
+    </main>
+
+    <div class="modal-overlay" id="product-detail-modal">
+      <div class="modal-card">
+        <button class="modal-close-btn" id="close-detail-modal">&times;</button>
+        
+        <div class="product-detail-layout">
+          <div class="detail-gallery-container">
+            <div class="main-image-wrapper">
+              <img id="modal-main-img" src="" alt="Producto" class="main-product-img">
+            </div>
+            <div class="thumbnails-grid" id="modal-thumbnails">
+            </div>
+          </div>
+          
+          <div class="detail-info-container">
+            <div class="detail-header">
+              <span class="product-tag-category" id="modal-product-category">Polera</span>
+              <h2 class="detail-title" id="modal-product-title">Nombre del Producto</h2>
+              <div class="detail-price-rating">
+                <span class="detail-price" id="modal-product-price">S/ 0.00</span>
+                <span class="detail-rating">★★★★★ <span class="rating-number">(4.9)</span></span>
+              </div>
+            </div>
+            
+            <div class="detail-body">
+              <p class="detail-description" id="modal-product-desc">Descripción detallada</p>
+              
+              <div class="tech-specs">
+                <div class="spec-item">
+                  <span class="spec-label">Material:</span>
+                  <span class="spec-value" id="modal-product-material">100% Algodón Peruano</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Gramaje:</span>
+                  <span class="spec-value" id="modal-product-weight">240 GSM (Heavyweight)</span>
+                </div>
+                <div class="spec-item">
+                  <span class="spec-label">Corte:</span>
+                  <span class="spec-value" id="modal-product-fit">Oversize Drop-shoulder</span>
+                </div>
+              </div>
+              
+              <div class="color-selector-section" id="modal-colors-section">
+                <span class="section-subtitle" style="display: block; margin-bottom: 8px;">Selecciona Color: <span id="modal-selected-color-label" class="text-neon" style="font-weight: 700;"></span></span>
+                <div class="colors-buttons-row" id="modal-colors-container" style="display: flex; gap: 12px; margin-bottom: 20px;">
+                </div>
+              </div>
+
+              <div class="size-selector-section">
+                <div class="size-selector-header">
+                  <span class="section-subtitle">Selecciona tu Talla</span>
+                  <button class="btn-text-neon-inline" id="facrix-fit-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-ruler"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="9" x2="10" y2="15"></line><line x1="14" y1="9" x2="14" y2="15"></line><line x1="6" y1="9" x2="6" y2="15"></line><line x1="18" y1="9" x2="18" y2="15"></line></svg>
+                    Recomendador Facrix Fit 📏
+                  </button>
+                </div>
+                <div class="sizes-buttons-grid" id="modal-sizes-container">
+                </div>
+                <span class="stock-status-msg" id="modal-stock-status-msg">Selecciona una talla para ver stock</span>
+              </div>
+            </div>
+            
+            <div class="detail-footer">
+              <button class="btn-primary-neon w-full" id="add-to-cart-btn" disabled>Seleccionar Talla Primero</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="fit-modal">
+      <div class="modal-card modal-card-small">
+        <button class="modal-close-btn" id="close-fit-modal">&times;</button>
+        <div class="fit-modal-content">
+          <div class="fit-header">
+            <h3 class="fit-title">ASISTENTE FACRIX FIT 📏</h3>
+            <p class="fit-subtitle">Encuentra tu talla ideal según tu fisionomía y estilo de ajuste.</p>
+          </div>
+          
+          <form class="fit-form" id="fit-calculator-form">
+            <div class="form-group">
+              <label for="fit-height">Estatura (cm)</label>
+              <input type="number" id="fit-height" min="120" max="230" placeholder="Ej: 175" required>
+            </div>
+            <div class="form-group">
+              <label for="fit-weight">Peso (kg)</label>
+              <input type="number" id="fit-weight" min="30" max="150" placeholder="Ej: 72" required>
+            </div>
+            <div class="form-group">
+              <label>Ajuste de Prenda Preferido</label>
+              <div class="fit-preference-grid">
+                <label class="pref-radio-card">
+                  <input type="radio" name="fit-preference" value="ceñido" required>
+                  <span class="pref-card-content">
+                    <span class="pref-title">Ceñido</span>
+                    <span class="pref-desc">Ajustado al cuerpo</span>
+                  </span>
+                </label>
+                <label class="pref-radio-card">
+                  <input type="radio" name="fit-preference" value="regular" checked required>
+                  <span class="pref-card-content">
+                    <span class="pref-title">Regular</span>
+                    <span class="pref-desc">Corte estándar moderno</span>
+                  </span>
+                </label>
+                <label class="pref-radio-card">
+                  <input type="radio" name="fit-preference" value="oversized" required>
+                  <span class="pref-card-content">
+                    <span class="pref-title">Oversized</span>
+                    <span class="pref-desc">Holgado streetwear</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary-neon w-full">Calcular Talla</button>
+          </form>
+          
+          <div class="fit-result-container hidden" id="fit-result-area">
+            <div class="divider"></div>
+            <div class="result-box">
+              <span class="result-label">TU TALLA SUGERIDA:</span>
+              <div class="result-badge-anim" id="fit-suggested-badge">M</div>
+              <p class="result-text" id="fit-result-message">En base a tus datos, la talla M te brindará un ajuste regular cómodo.</p>
+            </div>
+            <button class="btn-secondary-neon w-full" id="fit-apply-btn">Aplicar Talla Sugerida</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-overlay" id="cart-drawer-overlay">
+      <div class="drawer-container" id="cart-drawer-container">
+        <div class="drawer-header">
+          <h3 class="drawer-title">TU CARRITO (<span id="cart-drawer-qty-count">0</span>)</h3>
+          <button class="drawer-close-btn" id="close-cart-drawer">&times;</button>
+        </div>
+        
+        <div class="drawer-body" id="cart-items-list">
+          <div class="empty-cart-state">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-cart-icon"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            <p>Tu carrito está vacío.</p>
+            <button class="btn-secondary-neon inline-btn" id="cart-continue-shopping">Ver Catálogo</button>
+          </div>
+        </div>
+        
+        <div class="drawer-footer hidden" id="cart-summary-footer">
+          <div class="summary-breakdown">
+            <div class="summary-row">
+              <span>Subtotal:</span>
+              <span id="cart-subtotal-val">S/ 0.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Envío:</span>
+              <span class="text-neon-green" id="cart-shipping-val">Gratis</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Total Estimado:</span>
+              <span id="cart-total-val">S/ 0.00</span>
+            </div>
+          </div>
+          <button class="btn-primary-neon w-full" id="cart-checkout-btn">Proceder al Checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="checkout-modal">
+      <div class="modal-card modal-card-medium">
+        <button class="modal-close-btn" id="close-checkout-modal">&times;</button>
+        
+        <div class="checkout-layout">
+          <h2 class="checkout-title">FINALIZAR COMPRA</h2>
+          
+          <div class="checkout-grid">
+            <div class="checkout-form-container">
+              <div class="payment-tabs-nav">
+                <button class="pay-tab-btn active" data-tab="card-payment">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tab-icon"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                  Tarjeta Bancaria
+                </button>
+                <button class="pay-tab-btn" data-tab="yape-payment">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tab-icon"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                  Yape / Plin
+                </button>
+              </div>
+
+              <form class="checkout-main-form" id="checkout-payment-form">
+                
+                <h4 class="form-section-title">Información de Envío</h4>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="chk-email">Correo Electrónico</label>
+                    <input type="email" id="chk-email" placeholder="nombre@correo.com" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="chk-name">Nombre Completo</label>
+                    <input type="text" id="chk-name" placeholder="Ej: Juan Pérez" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="chk-address">Dirección de Despacho</label>
+                    <input type="text" id="chk-address" placeholder="Av. Larco 123, Miraflores, Lima" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="chk-phone">Teléfono / Celular</label>
+                    <input type="tel" id="chk-phone" placeholder="999 999 999" required>
+                  </div>
+                </div>
+
+                <div class="pay-tab-content active" id="card-payment-content">
+                  <h4 class="form-section-title">Detalles de Tarjeta</h4>
+                  
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="card-number">Número de Tarjeta</label>
+                      <input type="text" id="card-number" placeholder="4000 1234 5678 9010" maxlength="19">
+                    </div>
+                  </div>
+                  
+                  <div class="form-row flex-row">
+                    <div class="form-group flex-1">
+                      <label for="card-expiry">Expiración (MM/AA)</label>
+                      <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="form-group flex-1">
+                      <label for="card-cvv">CVV</label>
+                      <input type="password" id="card-cvv" placeholder="123" maxlength="4">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pay-tab-content" id="yape-payment-content">
+                  <h4 class="form-section-title">Escanea y Paga con Yape / Plin</h4>
+                  
+                  <div class="yape-qr-showcase">
+                    <div class="qr-box-container">
+
+                      <div class="simulated-qr">
+                        <div class="qr-corner top-left"></div>
+                        <div class="qr-corner top-right"></div>
+                        <div class="qr-corner bottom-left"></div>
+                        <div class="qr-corner bottom-right"></div>
+                        <div class="qr-logo-center">F</div>
+                        <div class="qr-matrix-sim"></div>
+                      </div>
+                      <div class="qr-wallet-badges">
+                        <span class="badge-yape">YAPE</span>
+                        <span class="badge-plin">PLIN</span>
+                      </div>
+                    </div>
+                    <div class="qr-instructions">
+                      <ol>
+                        <li>Abre tu app de <strong>Yape</strong> o <strong>Plin</strong>.</li>
+                        <li>Escanea el código QR de arriba o yapea al número <strong>987 654 321</strong> (FACRIX S.A.C.).</li>
+                        <li>Realiza el pago del monto exacto de la compra.</li>
+                        <li>Ingresa el <strong>Código de Operación / Transacción</strong> (8 dígitos) aquí abajo.</li>
+                      </ol>
+                    </div>
+                  </div>
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="yape-tx-code">Código de Transacción Yape/Plin</label>
+                      <input type="text" id="yape-tx-code" placeholder="Ej: 48920183" maxlength="8">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="security-disclaimer">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="disclaimer-icon"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                  Pago encriptado de forma segura SSL de 256 bits.
+                </div>
+
+                <button type="submit" class="btn-primary-neon w-full margin-t-20" id="checkout-submit-btn">Realizar Pago Seguro</button>
+              </form>
+            </div>
+
+            <div class="checkout-summary-column">
+              <h3 class="column-subtitle">Resumen del Pedido</h3>
+              <div class="summary-items-scroll" id="checkout-summary-items">
+              </div>
+              <div class="divider"></div>
+              <div class="summary-final-box">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <span id="chk-subtotal">S/ 0.00</span>
+                </div>
+                <div class="summary-row">
+                  <span>Envío</span>
+                  <span class="text-neon-green">Gratis</span>
+                </div>
+                <div class="divider"></div>
+                <div class="summary-row final-total-row">
+                  <span>Total a Pagar</span>
+                  <span id="chk-total">S/ 0.00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="processing-overlay hidden" id="payment-processing-screen">
+          <div class="processing-content">
+            <div class="spinner-neon"></div>
+            <h3>Procesando transacción de forma segura...</h3>
+            <p>Por favor, no recargues la página ni cierres el navegador.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="confirmation-modal">
+      <div class="modal-card modal-card-small text-center">
+        <div class="success-icon-badge">✓</div>
+        <h2 class="confirmation-title">¡COMPRA EXITOSA!</h2>
+        <p class="confirmation-subtitle">Tu pedido ha sido procesado de forma segura.</p>
+        
+        <div class="ticket-container" id="confirmation-ticket">
+        </div>
+        
+        <p class="shipping-info-p">Hemos enviado la confirmación y detalles del despacho a tu correo electrónico.</p>
+        
+        <button class="btn-primary-neon w-full margin-t-20" id="confirm-finish-btn">Regresar a la Tienda</button>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="admin-login-modal">
+      <div class="modal-card modal-card-small">
+        <button class="modal-close-btn" id="close-admin-login">&times;</button>
+        <div class="admin-login-content">
+          <h3 class="admin-title">ACCESO ADMINISTRADOR</h3>
+          <p class="admin-subtitle">Ingresa tus credenciales del panel de control.</p>
+          
+          <form class="admin-form" id="admin-login-form">
+            <div class="form-group">
+              <label for="admin-user">Usuario</label>
+              <input type="text" id="admin-user" placeholder="admin" required autocomplete="username">
+            </div>
+            <div class="form-group">
+              <label for="admin-pass">Contraseña</label>
+              <input type="password" id="admin-pass" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+            <div id="admin-login-error" class="error-msg hidden">Credenciales inválidas. Reintenta.</div>
+            <button type="submit" class="btn-primary-neon w-full">Iniciar Sesión</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-dashboard-layout hidden" id="admin-dashboard-container">
+      <header class="admin-header">
+        <div class="admin-header-left">
+          <span class="admin-logo">FACRIX</span>
+          <span class="admin-badge">CONTROL PANEL</span>
+        </div>
+        <div class="admin-header-right">
+          <button class="btn-outline-neon-sm" id="admin-logout-btn">Cerrar Sesión</button>
+        </div>
+      </header>
+      
+      <div class="admin-body-layout">
+        <aside class="admin-sidebar">
+          <button class="sidebar-btn active" data-view="admin-orders-view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-icon"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Pedidos Pagados
+          </button>
+          <button class="sidebar-btn" data-view="admin-inventory-view">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sidebar-icon"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            Gestión Inventario
+          </button>
+        </aside>
+        
+        <main class="admin-workspace">
+          
+          <section class="admin-view active" id="admin-orders-view">
+            <div class="view-header">
+              <h2 class="view-title">Pedidos Pagados</h2>
+              <div class="search-filter-row">
+                <input type="text" id="admin-order-search" placeholder="Buscar por Nombre, ID, Email..." class="search-input">
+              </div>
+            </div>
+            
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Cod. Pedido</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Productos / Tallas</th>
+                    <th>Pago</th>
+                    <th>Total</th>
+                    <th>Estado Despacho</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                </tbody>
+              </table>
+              <div class="empty-table-state hidden" id="orders-empty-state">
+                No hay pedidos registrados en la plataforma.
+              </div>
+            </div>
+          </section>
+
+          <section class="admin-view" id="admin-inventory-view">
+            <div class="view-header">
+              <h2 class="view-title">Inventario Físico</h2>
+              <p class="view-subtitle">Edita directamente las existencias de cada prenda por su respectiva talla. Los cambios se reflejarán instantáneamente en el catálogo del cliente.</p>
+            </div>
+            
+            <div class="table-container">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Talla S</th>
+                    <th>Talla M</th>
+                    <th>Talla L</th>
+                    <th>Talla XL</th>
+                    <th>Talla XXL</th>
+                    <th>Guardar Cambios</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inventory-tbody">
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
